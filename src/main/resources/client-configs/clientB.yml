@@ -1,0 +1,103 @@
+# Sample Client Configuration - Client B (Healthcare)
+
+client:
+  id: clientB
+  name: "Healthcare Provider B"
+  description: "Processes patient data and HEDIS reports"
+  supportedFileTypes:
+    - EXCEL
+    - JSON
+  template: generic
+
+parsing:
+  json:
+    mode: tree
+  
+  excel:
+    mode: streaming
+    headerScanLimit: 30
+    ignoreEmptyRows: true
+    trimCellValues: true
+
+rules:
+  common:
+    - name: providerId
+      source: json
+      path: "$.provider.id"
+      required: true
+    
+    - name: reportYear
+      source: json
+      path: "$.report.year"
+      required: true
+
+  jsonRules:
+    - name: measureId
+      jsonPath: "$.measure.id"
+      required: true
+    
+    - name: measureValue
+      jsonPath: "$.measure.value"
+      required: true
+    
+    - name: numerator
+      jsonPath: "$.measure.numerator"
+      required: false
+    
+    - name: denominator
+      jsonPath: "$.measure.denominator"
+      required: false
+
+  excelRules:
+    # Extract member data
+    - name: members
+      readMode: table
+      sheetMatch:
+        byName: "Members"
+      table:
+        headerRow:
+          contains: ["Member ID", "Name", "DOB", "Status"]
+        columns:
+          memberId: "Member ID"
+          memberName: "Name"
+          dateOfBirth: "DOB"
+          status: "Status"
+        readUntil:
+          emptyRow: true
+    
+    # Extract HEDIS measures
+    - name: hedis_measures
+      readMode: table
+      sheetMatch:
+        byRegex: "HEDIS.*"
+      table:
+        headerRow:
+          contains: ["Measure", "Numerator", "Denominator", "Rate"]
+        columns:
+          measureName: "Measure"
+          numerator: "Numerator"
+          denominator: "Denominator"
+          rate: "Rate"
+        readUntil:
+          emptyRow: true
+          maxRows: 200
+
+logic:
+  derivedFields:
+    - name: complianceRate
+      expression: "numerator / denominator"
+    
+    - name: complianceStatus
+      condition: "complianceRate > 0.8"
+      value: "Compliant"
+
+  validations:
+    - field: providerId
+      rule: required
+      errorMessage: "Provider ID is mandatory"
+
+output:
+  includeEmptyFields: false
+  htmlWrapper: true
+  dateFormat: "MM/dd/yyyy"
+  numberFormat: "#,##0.00"

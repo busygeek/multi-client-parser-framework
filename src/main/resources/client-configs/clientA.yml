@@ -1,0 +1,201 @@
+# Sample Client Configuration - Client A (Financial Services)
+# This file demonstrates all features of the framework
+
+client:
+  id: clientA
+  name: "Financial Services Client A"
+  description: "Processes financial statements in Excel and JSON formats"
+  supportedFileTypes:
+    - JSON
+    - EXCEL
+    - HTML
+  template: generic  # Use generic template (or specify custom like "clientA")
+
+parsing:
+  json:
+    mode: streaming
+    prettyPrint: false
+  
+  html:
+    selectorType: css
+    preserveWhitespace: false
+  
+  excel:
+    mode: streaming
+    headerScanLimit: 20
+    ignoreEmptyRows: true
+    trimCellValues: true
+  
+  xml:
+    mode: streaming
+    namespaceAware: false
+
+rules:
+  # Common rules applicable to all file types
+  common:
+    - name: customerName
+      source: json
+      path: "$.customer.name"
+      required: true
+      dataType: string
+    
+    - name: accountNumber
+      source: json
+      path: "$.account.number"
+      required: true
+      dataType: string
+    
+    - name: reportDate
+      source: json
+      path: "$.report.date"
+      required: false
+      dataType: date
+      defaultValue: "2024-01-01"
+
+  # JSON-specific rules
+  jsonRules:
+    - name: transactionId
+      jsonPath: "$.transaction.id"
+      required: true
+    
+    - name: transactionAmount
+      jsonPath: "$.transaction.amount"
+      required: true
+    
+    - name: transactionDate
+      jsonPath: "$.transaction.date"
+      required: false
+    
+    - name: customerEmail
+      jsonPath: "$.customer.email"
+      required: false
+      defaultValue: "not-provided@example.com"
+
+  # HTML-specific rules
+  htmlRules:
+    - name: invoiceNumber
+      selector: "#invoice-number"
+      required: true
+    
+    - name: totalAmount
+      selector: ".total-amount"
+      required: true
+    
+    - name: invoiceDate
+      xpath: "//span[@class='invoice-date']"
+      required: false
+    
+    - name: customerInfo
+      searchString: "Customer:"
+      required: false
+
+  # Excel-specific rules (complex scenarios)
+  excelRules:
+    # Rule 1: Extract orders table
+    - name: orders
+      readMode: table
+      sheetMatch:
+        byName: "Orders"
+      table:
+        headerRow:
+          contains: ["Order ID", "Amount", "Date", "Status"]
+        columns:
+          orderId: "Order ID"
+          amount: "Amount"
+          orderDate: "Date"
+          status: "Status"
+        readUntil:
+          emptyRow: true
+          maxRows: 1000
+    
+    # Rule 2: Extract summary data from specific cells
+    - name: summary
+      readMode: cells
+      sheetMatch:
+        byRegex: "Summary.*"
+      cells:
+        cellReferences:
+          totalOrders: "B2"
+          totalAmount: "C2"
+          averageOrderValue: "D2"
+          reportPeriod: "B1"
+    
+    # Rule 3: Extract customer data with dynamic header
+    - name: customers
+      readMode: table
+      sheetMatch:
+        byIndex: "1"  # Second sheet
+      table:
+        headerRow:
+          startsWith: "Customer"
+        columns:
+          customerId: "Customer ID"
+          customerName: "Name"
+          email: "Email"
+          status: "Status"
+        startRow: 2
+        readUntil:
+          emptyRow: true
+    
+    # Rule 4: Extract financial metrics
+    - name: financialMetrics
+      readMode: table
+      sheetMatch:
+        byRegex: "Finance.*"
+      table:
+        headerRow:
+          rowIndex: 0
+        columns:
+          metric: "Metric"
+          value: "Value"
+          change: "Change %"
+        readUntil:
+          marker: "Total"
+
+  # XML-specific rules
+  xmlRules:
+    - name: documentId
+      xpath: "/document/@id"
+      required: true
+    
+    - name: documentTitle
+      xpath: "/document/title"
+      required: false
+      defaultValue: "Untitled"
+
+# Business logic and derived fields
+logic:
+  derivedFields:
+    - name: discount
+      condition: "transactionAmount > 1000"
+      value: "10%"
+    
+    - name: vipCustomer
+      condition: "transactionAmount > 1000"
+      value: "Yes"
+    
+    - name: tax
+      expression: "transactionAmount * 0.08"
+    
+    - name: totalWithTax
+      expression: "transactionAmount + (transactionAmount * 0.08)"
+
+  validations:
+    - field: customerEmail
+      rule: email
+      errorMessage: "Invalid email format"
+    
+    - field: transactionAmount
+      rule: numeric
+      errorMessage: "Amount must be numeric"
+    
+    - field: customerName
+      rule: required
+      errorMessage: "Customer name is required"
+
+# Output configuration
+output:
+  includeEmptyFields: false
+  htmlWrapper: true
+  dateFormat: "yyyy-MM-dd"
+  numberFormat: "#,##0.00"

@@ -1,0 +1,26 @@
+{
+  "transaction": {
+    "id": "TXN-2024-001",
+    "amount": 1250.00,
+    "date": "2024-01-27"
+  },
+  "customer": {
+    "name": "John Doe",
+    "email": "john.doe@example.com",
+    "profile": {
+      "type": "Premium",
+      "since": "2020-01-01"
+    }
+  },
+  "account": {
+    "number": "ACC-123456",
+    "balance": 5000.00
+  },
+  "report": {
+    "date": "2024-01-27",
+    "type": "Monthly"
+  },
+  "order": {
+    "id": "ORD-2024-001"
+  }
+}

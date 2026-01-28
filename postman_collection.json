@@ -1,0 +1,159 @@
+{
+  "info": {
+    "name": "Multi-Client Parser Framework API",
+    "description": "API collection for testing the parser framework",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/parse/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "parse", "health"]
+        }
+      }
+    },
+    {
+      "name": "Test Endpoint",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/parse/test",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "parse", "test"]
+        }
+      }
+    },
+    {
+      "name": "Parse JSON File - Client A",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "/path/to/your/file.json"
+            },
+            {
+              "key": "includeMetadata",
+              "value": "true",
+              "type": "text"
+            },
+            {
+              "key": "returnRawData",
+              "value": "false",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/parse/clientA",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "parse", "clientA"]
+        }
+      }
+    },
+    {
+      "name": "Parse Excel File - Client A",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "/path/to/your/file.xlsx"
+            },
+            {
+              "key": "includeMetadata",
+              "value": "true",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/parse/clientA",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "parse", "clientA"]
+        }
+      }
+    },
+    {
+      "name": "Parse File to HTML Only - Client A",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "text/html",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "/path/to/your/file.json"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/parse/clientA/html",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "parse", "clientA", "html"]
+        }
+      }
+    },
+    {
+      "name": "Parse File - Client B",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "/path/to/your/file.xlsx"
+            },
+            {
+              "key": "includeMetadata",
+              "value": "true",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/parse/clientB",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "parse", "clientB"]
+        }
+      }
+    }
+  ]
+}

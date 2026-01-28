@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${clientName} ?: 'Parsed Data'">Parsed Data</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 28px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 22px;
+            border-left: 4px solid #3498db;
+            padding-left: 10px;
+        }
+        
+        h3 {
+            color: #7f8c8d;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .client-info {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 25px;
+        }
+        
+        .client-info p {
+            margin: 5px 0;
+        }
+        
+        .data-fields {
+            margin: 20px 0;
+        }
+        
+        .field {
+            padding: 10px;
+            margin: 8px 0;
+            background: #f8f9fa;
+            border-left: 3px solid #3498db;
+            border-radius: 3px;
+        }
+        
+        .field-name {
+            font-weight: 600;
+            color: #2c3e50;
+            display: inline-block;
+            min-width: 200px;
+        }
+        
+        .field-value {
+            color: #555;
+            display: inline-block;
+        }
+        
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .section-header {
+            background: #3498db;
+            color: white;
+            padding: 12px 15px;
+            margin: -20px -20px 20px -20px;
+            border-radius: 5px 5px 0 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: white;
+        }
+        
+        thead {
+            background: #34495e;
+            color: white;
+        }
+        
+        th {
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            border: 1px solid #ddd;
+        }
+        
+        td {
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+        }
+        
+        tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        tbody tr:hover {
+            background-color: #e9ecef;
+        }
+        
+        .empty-message {
+            padding: 20px;
+            text-align: center;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        
+        .metadata {
+            margin-top: 40px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .metadata p {
+            margin: 5px 0;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <h1 th:text="${clientName} ?: 'Parsed Data Report'">Parsed Data Report</h1>
+        
+        <!-- Client Info -->
+        <div class="client-info" th:if="${clientId}">
+            <p><strong>Client ID:</strong> <span th:text="${clientId}">N/A</span></p>
+            <p><strong>Generated:</strong> <span th:text="${#temporals.format(#temporals.createNow(), 'yyyy-MM-dd HH:mm:ss')}">N/A</span></p>
+        </div>
+        
+        <!-- Data Fields Section -->
+        <div class="data-fields" th:if="${not #maps.isEmpty(data)}">
+            <h2>Data Fields</h2>
+            <div class="field" th:each="entry : ${data}">
+                <span class="field-name" th:text="${entry.key}">Field Name</span>:
+                <span class="field-value" th:text="${entry.value}">Field Value</span>
+            </div>
+        </div>
+        
+        <!-- Sections -->
+        <div th:if="${sections != null and not #lists.isEmpty(sections)}">
+            <div class="section" th:each="section : ${sections}">
+                <div class="section-header" th:text="${section.name}">Section Name</div>
+                
+                <!-- Table Type Section -->
+                <div th:if="${section.type.toString() == 'TABLE' and not #lists.isEmpty(section.rows)}">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th th:each="column : ${section.rows[0].keySet()}" th:text="${column}">Column</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="row : ${section.rows}">
+                                <td th:each="column : ${section.rows[0].keySet()}" 
+                                    th:text="${row.get(column)}">Value</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Object Type Section -->
+                <div th:if="${section.type.toString() == 'OBJECT' and not #maps.isEmpty(section.fields)}">
+                    <div class="field" th:each="field : ${section.fields}">
+                        <span class="field-name" th:text="${field.key}">Field</span>:
+                        <span class="field-value" th:text="${field.value}">Value</span>
+                    </div>
+                </div>
+                
+                <!-- Empty Section Message -->
+                <div class="empty-message" 
+                     th:if="${#lists.isEmpty(section.rows) and #maps.isEmpty(section.fields)}">
+                    No data available
+                </div>
+            </div>
+        </div>
+        
+        <!-- Empty State -->
+        <div class="empty-message" 
+             th:if="${(sections == null or #lists.isEmpty(sections)) and #maps.isEmpty(data)}">
+            No data to display
+        </div>
+        
+        <!-- Metadata -->
+        <div class="metadata" th:if="${metadata != null and not #maps.isEmpty(metadata)}">
+            <h3>Processing Information</h3>
+            <div th:each="meta : ${metadata}">
+                <p><strong th:text="${meta.key}">Metadata</strong></p>
+                <p th:if="${meta.value.sourceFile != null}">
+                    Source: <span th:text="${meta.value.sourceFile}">N/A</span>
+                </p>
+                <p th:if="${meta.value.processingTimeMs != null}">
+                    Processing Time: <span th:text="${meta.value.processingTimeMs}">N/A</span> ms
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

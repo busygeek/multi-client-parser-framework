@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Invoice - Sample Document</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .header { background: #4472C4; color: white; padding: 20px; }
+        .content { margin: 20px 0; }
+        .total-amount { font-size: 24px; font-weight: bold; color: #2E5C8A; }
+        .info-section { margin: 10px 0; padding: 10px; background: #f5f5f5; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Invoice Document</h1>
+    </div>
+    
+    <div class="content">
+        <div class="info-section">
+            <h2>Invoice Information</h2>
+            <p><strong>Invoice Number:</strong> <span id="invoice-number">INV-2024-5678</span></p>
+            <p><strong>Invoice Date:</strong> <span class="invoice-date">January 28, 2024</span></p>
+            <p><strong>Due Date:</strong> <span>February 28, 2024</span></p>
+        </div>
+        
+        <div class="info-section">
+            <h2>Customer Information</h2>
+            <p>Customer: John Doe</p>
+            <p>Account: ACC-789456123</p>
+            <p>Email: john.doe@example.com</p>
+        </div>
+        
+        <div class="info-section">
+            <h2>Order Details</h2>
+            <table border="1" cellpadding="10" style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background: #4472C4; color: white;">
+                        <th>Item</th>
+                        <th>Quantity</th>
+                        <th>Unit Price</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="item-row">
+                        <td>Professional Services</td>
+                        <td>10 hours</td>
+                        <td>$150.00</td>
+                        <td>$1,500.00</td>
+                    </tr>
+                    <tr class="item-row">
+                        <td>Consulting</td>
+                        <td>5 hours</td>
+                        <td>$200.00</td>
+                        <td>$1,000.00</td>
+                    </tr>
+                    <tr class="item-row">
+                        <td>Software License</td>
+                        <td>1</td>
+                        <td>$500.00</td>
+                        <td>$500.00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="info-section">
+            <h2>Payment Summary</h2>
+            <p><strong>Subtotal:</strong> $3,000.00</p>
+            <p><strong>Tax (8%):</strong> $240.00</p>
+            <p><strong>Total Amount Due:</strong> <span class="total-amount">$3,240.00</span></p>
+        </div>
+        
+        <div class="info-section">
+            <h2>Payment Instructions</h2>
+            <p>Please remit payment to:</p>
+            <p>Account Number: 1234567890</p>
+            <p>Routing Number: 987654321</p>
+        </div>
+        
+        <div class="info-section">
+            <div class="total-section">
+                <p style="font-size: 18px;">
+                    <strong>Amount to Pay:</strong> 
+                    <span class="amount">$3,240.00</span>
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <div style="margin-top: 50px; padding: 20px; background: #f0f0f0; text-align: center;">
+        <p>Thank you for your business!</p>
+        <p>For questions, contact us at billing@example.com</p>
+    </div>
+</body>
+</html>

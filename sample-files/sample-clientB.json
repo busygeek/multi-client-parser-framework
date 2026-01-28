@@ -1,0 +1,57 @@
+{
+  "provider": {
+    "id": "NPI-1234567890",
+    "name": "ABC Healthcare System",
+    "type": "Hospital",
+    "address": {
+      "street": "456 Medical Center Drive",
+      "city": "Dallas",
+      "state": "TX",
+      "zip": "75201"
+    }
+  },
+  "report": {
+    "year": 2024,
+    "quarter": "Q1",
+    "submissionDate": "2024-01-28",
+    "reportType": "HEDIS Quality Measures"
+  },
+  "measure": {
+    "id": "BCS-E",
+    "name": "Breast Cancer Screening",
+    "description": "Percentage of women 50-74 years of age who had a mammogram",
+    "numerator": 850,
+    "denominator": 1000,
+    "value": 0.85,
+    "benchmark": 0.75,
+    "status": "Meets Benchmark"
+  },
+  "additionalMeasures": [
+    {
+      "id": "CCS-E",
+      "name": "Cervical Cancer Screening",
+      "numerator": 920,
+      "denominator": 1100,
+      "value": 0.836
+    },
+    {
+      "id": "COL-E",
+      "name": "Colorectal Cancer Screening",
+      "numerator": 780,
+      "denominator": 950,
+      "value": 0.821
+    }
+  ],
+  "memberData": {
+    "totalMembers": 15000,
+    "eligibleMembers": 12500,
+    "measuresCompleted": 10625,
+    "complianceRate": 0.85
+  },
+  "facilityInfo": {
+    "facilityId": "FAC-001",
+    "facilityName": "North Dallas Medical Center",
+    "accreditation": "NCQA",
+    "accreditationDate": "2023-06-15"
+  }
+}

@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  parser-framework:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: multi-client-parser
+    ports:
+      - "8080:8080"
+    volumes:
+      # Mount client configurations
+      - ./src/main/resources/client-configs:/app/config/client-configs:ro
+      # Mount templates
+      - ./src/main/resources/templates:/app/config/templates:ro
+      # Mount application config (optional override)
+      - ./src/main/resources/application.yml:/app/config/application.yml:ro
+    environment:
+      - SPRING_PROFILES_ACTIVE=production
+      - JAVA_OPTS=-Xmx2g -Xms512m
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/api/parse/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - parser-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  parser-network:
+    driver: bridge

@@ -1,0 +1,60 @@
+{
+  "transaction": {
+    "id": "TXN-2024-12345",
+    "amount": 1500.00,
+    "date": "2024-01-28"
+  },
+  "customer": {
+    "name": "John Doe",
+    "email": "john.doe@example.com",
+    "profile": {
+      "type": "Premium",
+      "memberSince": "2020-01-15"
+    }
+  },
+  "account": {
+    "number": "ACC-789456123",
+    "balance": 12500.00,
+    "type": "Checking"
+  },
+  "report": {
+    "date": "2024-01-28",
+    "type": "Monthly Statement",
+    "period": "January 2024"
+  },
+  "order": {
+    "id": "ORD-2024-9876",
+    "items": [
+      {
+        "id": "ITEM-001",
+        "name": "Product A",
+        "quantity": 2,
+        "price": 500.00
+      },
+      {
+        "id": "ITEM-002",
+        "name": "Product B",
+        "quantity": 1,
+        "price": 500.00
+      }
+    ],
+    "subtotal": 1500.00,
+    "tax": 120.00,
+    "total": 1620.00
+  },
+  "shipping": {
+    "method": "Express",
+    "trackingNumber": "TRK-9876543210",
+    "address": {
+      "street": "123 Main Street",
+      "city": "Dallas",
+      "state": "TX",
+      "zip": "75001"
+    }
+  },
+  "metadata": {
+    "processedAt": "2024-01-28T10:30:00Z",
+    "source": "Online Portal",
+    "version": "1.0"
+  }
+}

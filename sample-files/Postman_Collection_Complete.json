@@ -1,0 +1,392 @@
+{
+  "info": {
+    "name": "Multi-Client Parser Framework - Complete API",
+    "description": "Complete API collection for testing the Multi-Client Parser Framework\n\n**Quick Start:**\n1. Import this collection into Postman\n2. Update file paths in the requests (or use form-data to upload files)\n3. Run requests to test parsing\n\n**Base URL:** http://localhost:8080",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "12345"
+  },
+  "item": [
+    {
+      "name": "1. Health & Status",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/parse/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "parse", "health"]
+            },
+            "description": "Check if the application is running and see registered clients/parsers"
+          },
+          "response": []
+        },
+        {
+          "name": "Test Endpoint",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/parse/test",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "parse", "test"]
+            },
+            "description": "Simple test to verify API is responding"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. Client A - JSON Parsing",
+      "item": [
+        {
+          "name": "Parse JSON - Full Response",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "sample-clientA.json",
+                  "description": "Upload the sample JSON file"
+                },
+                {
+                  "key": "includeMetadata",
+                  "value": "true",
+                  "type": "text",
+                  "description": "Include parsing metadata in response"
+                },
+                {
+                  "key": "returnRawData",
+                  "value": "false",
+                  "type": "text",
+                  "description": "Return raw normalized data"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/parse/clientA",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "parse", "clientA"]
+            },
+            "description": "Parse JSON file and get full response with HTML and metadata"
+          },
+          "response": []
+        },
+        {
+          "name": "Parse JSON - HTML Only",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "sample-clientA.json"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/parse/clientA/html",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "parse", "clientA", "html"]
+            },
+            "description": "Parse JSON and get ONLY HTML output (perfect for direct rendering)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. Client A - Excel Parsing",
+      "item": [
+        {
+          "name": "Parse Excel - Full Response",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "sample-clientA.xlsx",
+                  "description": "Upload the sample Excel file"
+                },
+                {
+                  "key": "includeMetadata",
+                  "value": "true",
+                  "type": "text"
+                },
+                {
+                  "key": "returnRawData",
+                  "value": "false",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/parse/clientA",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "parse", "clientA"]
+            },
+            "description": "Parse Excel with multiple sheets - Orders, Summary, Customers"
+          },
+          "response": []
+        },
+        {
+          "name": "Parse Excel - HTML Only",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "sample-clientA.xlsx"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/parse/clientA/html",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "parse", "clientA", "html"]
+            },
+            "description": "Parse Excel and get HTML directly"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. Client A - HTML Parsing",
+      "item": [
+        {
+          "name": "Parse HTML - Full Response",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "sample-clientA.html",
+                  "description": "Upload the sample HTML file"
+                },
+                {
+                  "key": "includeMetadata",
+                  "value": "true",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/parse/clientA",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "parse", "clientA"]
+            },
+            "description": "Parse HTML file and extract data using CSS selectors"
+          },
+          "response": []
+        },
+        {
+          "name": "Parse HTML - HTML Output",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "sample-clientA.html"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/parse/clientA/html",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "parse", "clientA", "html"]
+            },
+            "description": "Parse HTML and get formatted HTML output"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "5. Client B - Healthcare",
+      "item": [
+        {
+          "name": "Parse JSON - Client B",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "sample-clientB.json"
+                },
+                {
+                  "key": "includeMetadata",
+                  "value": "true",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/parse/clientB",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "parse", "clientB"]
+            },
+            "description": "Parse file using Client B (Healthcare) configuration"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "6. Advanced Options",
+      "item": [
+        {
+          "name": "Parse with Raw Data",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "sample-clientA.json"
+                },
+                {
+                  "key": "includeMetadata",
+                  "value": "true",
+                  "type": "text"
+                },
+                {
+                  "key": "returnRawData",
+                  "value": "true",
+                  "type": "text",
+                  "description": "Returns the normalized data structure"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/parse/clientA",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "parse", "clientA"]
+            },
+            "description": "Get both HTML and the raw normalized data structure"
+          },
+          "response": []
+        },
+        {
+          "name": "Parse via Upload Endpoint",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "sample-clientA.json"
+                },
+                {
+                  "key": "clientId",
+                  "value": "clientA",
+                  "type": "text"
+                },
+                {
+                  "key": "filename",
+                  "value": "sample-data.json",
+                  "type": "text"
+                },
+                {
+                  "key": "includeMetadata",
+                  "value": "true",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/parse/upload",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "parse", "upload"]
+            },
+            "description": "Alternative endpoint with explicit request parameters"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ]
+}
